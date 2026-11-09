@@ -415,3 +415,347 @@ PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>
 
 ## 8 баллов
 
+<details>
+  <summary>Проверка сохранения данных</summary>
+
+```text
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest http://localhost:6767
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 0, "hostname": "7654c0f73596", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:36:27 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest -Method POST http://localhost:6767/increment
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 1, "hostname": "7654c0f73596", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:36:38 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest -Method POST http://localhost:6767/increment
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 2, "hostname": "7654c0f73596", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:36:39 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest -Method POST http://localhost:6767/increment
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 3, "hostname": "7654c0f73596", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:36:39 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest http://localhost:6767
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 3, "hostname": "7654c0f73596", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:36:48 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose down
+[+] down 3/3
+ ✔ Container app-app-1   Removed1.2s
+ ✔ Container app-redis-1 Removed0.2s
+ ✔ Network app_default   Removed0.2s
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose up -d
+[+] up 3/3
+ ✔ Network app_default   Created0.0s
+ ✔ Container app-redis-1 Healthy5.8s
+ ✔ Container app-app-1   Started5.9s
+
+What's next:
+    Filter, search, and stream logs from all your Compose services
+    in one place with Docker Desktop's Logs view. docker-desktop://dashboard/logs?appId=app
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest http://localhost:6767
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 3, "hostname": "8f33cec9b16f", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Sun, 08 Nov 2026 23:37:16 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>
+```
+</details>
+
+<details>
+  <summary>Ручная остановка redis и проверка /healthz, /readyz, /increment</summary>
+
+```text
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose ps
+NAME          IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+app-app-1     app-app            "python ./app.py"        app       16 seconds ago   Up 10 seconds (healthy)   0.0.0.0:6767->8080/tcp, [::]:6767->8080/tcp
+app-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     16 seconds ago   Up 15 seconds (healthy)   6379/tcp
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose stop redis 
+[+] stop 1/1
+ ✔ Container app-redis-1 Stopped                                                                                                                                                                       0.2s
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest http://localhost:6767/healthz
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"status": "alive"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:01:08 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 19
+
+                    {"status": …
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 19
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest http://localhost:6767/readyz -SkipHttpErrorCheck
+                                                                                                                        
+StatusCode        : 503
+StatusDescription : ServiceUnavailable
+Content           : {"error": "storage_unavailable"}
+RawContent        : HTTP/1.0 503 ServiceUnavailable
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:01:36 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 3…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 32
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest -Method POST http://localhost:6767/increment -SkipHttpErrorCheck
+                                                                                                                        
+StatusCode        : 503
+StatusDescription : ServiceUnavailable
+Content           : {"error": "storage_unavailable"}
+RawContent        : HTTP/1.0 503 ServiceUnavailable
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:01:57 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 3…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 32
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>
+```
+</details>
+
+<details>
+  <summary>Перезапуск redis и восстановление работы приложения</summary>
+
+```text
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose ps
+NAME          IMAGE              COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+app-app-1     app-app            "python ./app.py"        app       About a minute ago   Up About a minute (healthy)   0.0.0.0:6767->8080/tcp, [::]:6767->8080/tcp
+app-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     About a minute ago   Up 39 seconds (healthy)       6379/tcp
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose stop redis 
+[+] stop 1/1
+ ✔ Container app-redis-1 Stopped0.2s
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest http://localhost:6767/healthz
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"status": "alive"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:05:24 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 19
+
+                    {"status": …
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 19
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest http://localhost:6767/readyz -SkipHttpErrorCheck
+                                                                                                                        
+StatusCode        : 503
+StatusDescription : ServiceUnavailable
+Content           : {"error": "storage_unavailable"}
+RawContent        : HTTP/1.0 503 ServiceUnavailable
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:05:53 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 3…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 32
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest -Method POST http://localhost:6767/increment -SkipHttpErrorCheck
+                                                                                                                        
+StatusCode        : 503
+StatusDescription : ServiceUnavailable
+Content           : {"error": "storage_unavailable"}
+RawContent        : HTTP/1.0 503 ServiceUnavailable
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:06:09 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 3…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 32
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose start redis
+[+] start 1/1
+ ✔ Container app-redis-1 Started0.1s
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> docker compose ps
+NAME          IMAGE              COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+app-app-1     app-app            "python ./app.py"        app       3 minutes ago   Up 3 minutes (healthy)    0.0.0.0:6767->8080/tcp, [::]:6767->8080/tcp
+app-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     3 minutes ago   Up 10 seconds (healthy)   6379/tcp
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app> Invoke-WebRequest http://localhost:6767/
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 3, "hostname": "b8d8fe8271c9", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:06:44 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>Invoke-WebRequest -Method POST http://localhost:6767/increment
+                                                                                                                        
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"greeting": "Hello from HW3 homework container!", "count": 4, "hostname": "b8d8fe8271c9", "storage": "redis"}
+RawContent        : HTTP/1.0 200 OK
+                    Server: BaseHTTP
+                    Server: Python/3.15.2
+                    Date: Mon, 09 Nov 2026 00:06:56 GMT
+                    Cache-Control: no-store
+                    Content-Type: application/json; charset=utf-8
+                    Content-Length: 110
+
+                    {"greeting…
+Headers           : {[Server, System.String[]], [Date, System.String[]], [Cache-Control, System.String[]], [Content-Type, System.String[]]…}
+Images            : {}
+InputFields       : {}
+Links             : {}
+RawContentLength  : 110
+RelationLink      : {}
+
+PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>
+```
+</details>
