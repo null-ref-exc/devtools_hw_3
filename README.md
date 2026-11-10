@@ -1,3 +1,7 @@
+Задания на 4-8 баллов выполнялись в Windows (в связи с этим использовался PowerShell), задание на 10 баллов выполнялось в WSL
+
+Настройка параметров осуществляется через .env файл по образцу .env.example. Скрипт check.sh не передает нестандартных параметров в docker compose и полагается исключительно на .env. 
+
 ## 4 балла
 
 <details>
@@ -757,5 +761,203 @@ RawContentLength  : 110
 RelationLink      : {}
 
 PS C:\Users\User\Documents\HSE\1\devtools\homework 3\app>
+```
+</details>
+
+## 10 баллов
+
+<details>
+  <summary>Два запуска check.sh поряд</summary>
+
+```text
+nullrefexc@NullRefExc:/mnt/c/users/user/documents/hse/1/devtools/homework 3$ ./scripts/check.sh
+Запуск проекта
+#1 [internal] load local bake definitions
+#1 reading from stdin 625B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 205B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.15.2
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 89B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.15.2@sha256:d650864079477d7468a0f384777be3b534f2bbdf5beb6155dbd73a4723b89300
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 336B 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY requirements.txt ./
+#7 CACHED
+
+#8 [2/5] WORKDIR /usr/src/app
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 writing image sha256:ce95b7449123ec6eacd5a4b1fed34f3a8150a2e206964c716f4c76091b27fcce done
+#11 naming to docker.io/library/app-check-1794352203-6293-21012-20818-7426-app done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+[+] Running 5/5
+ ✔️ app-check-1794352203-6293-21012-20818-7426-app                Built                                             0.0s
+ ✔️ Network app-check-1794352203-6293-21012-20818-7426_default    Created                                           0.0s
+ ✔️ Volume "app-check-1794352203-6293-21012-20818-7426_storage"   Created                                           0.0s
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Healthy                                           6.3s
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-app-1    Healthy                                          11.3s
+Получено GET /readyz -> 200
+Проверка счетчика
+count=0 OK
+Отправка 5 запросов инкремента
+POST /increment OK
+POST /increment OK
+POST /increment OK
+POST /increment OK
+POST /increment OK
+count=5 OK
+Пересоздание app
+[+] Running 1/1
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-app-1  Started                                            10.4s
+Получено GET /readyz -> 200
+count=5 OK
+Остановка Redis
+[+] Stopping 1/1
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Stopped                                           0.2s
+Получено GET /healthz -> 200
+Получено GET /readyz -> 503
+Получено POST /increment -> 503
+Восстановление Redis
+[+] Running 1/1
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Started                                           0.1s
+[+] Running 1/1
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Healthy                                           5.0s
+Сервис redis хелфи
+Получено GET /readyz -> 200
+count=5 OK
+POST /increment OK
+count=6 OK
+Копирование данных Redis
+[+] Stopping 2/2
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-app-1    Stopped                                          10.2s
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Stopped                                           0.2s
+Резервная копия: /mnt/c/users/user/documents/hse/1/devtools/homework 3/scripts/backups/redis-1794352260-7292.tar
+Проверки завершены
+Очистка тестовых ресурсов
+[+] Running 4/4
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-app-1    Removed                                           0.0s
+ ✔️ Container app-check-1794352203-6293-21012-20818-7426-redis-1  Removed                                           0.0s
+ ✔️ Network app-check-1794352203-6293-21012-20818-7426_default    Removed                                           0.3s
+ ✔️ Volume app-check-1794352203-6293-21012-20818-7426_storage     Removed                                           0.0s
+Тестовые ресурсы очищены
+nullrefexc@NullRefExc:/mnt/c/users/user/documents/hse/1/devtools/homework 3$ ./scripts/check.sh
+Запуск проекта
+#1 [internal] load local bake definitions
+#1 reading from stdin 625B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 205B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.15.2
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 89B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.15.2@sha256:d650864079477d7468a0f384777be3b534f2bbdf5beb6155dbd73a4723b89300
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 159B 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY requirements.txt ./
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [2/5] WORKDIR /usr/src/app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 writing image sha256:55b96e1a0d51a3d748baeb30f347460d93593d0761844b60fb8a484984f680bc done
+#11 naming to docker.io/library/app-check-1794352287-14830-17438-468-24424-app done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+[+] Running 5/5
+ ✔️ app-check-1794352287-14830-17438-468-24424-app                Built                                             0.0s
+ ✔️ Network app-check-1794352287-14830-17438-468-24424_default    Created                                           0.0s
+ ✔️ Volume "app-check-1794352287-14830-17438-468-24424_storage"   Created                                           0.0s
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Healthy                                           6.3s
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-app-1    Healthy                                          11.3s
+Получено GET /readyz -> 200
+Проверка счетчика
+count=0 OK
+Отправка 5 запросов инкремента
+POST /increment OK
+POST /increment OK
+POST /increment OK
+POST /increment OK
+POST /increment OK
+count=5 OK
+Пересоздание app
+[+] Running 1/1
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-app-1  Started                                            10.4s
+Получено GET /readyz -> 200
+count=5 OK
+Остановка Redis
+[+] Stopping 1/1
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Stopped                                           0.1s
+Получено GET /healthz -> 200
+Получено GET /readyz -> 503
+Получено POST /increment -> 503
+Восстановление Redis
+[+] Running 1/1
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Started                                           0.1s
+[+] Running 1/1
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Healthy                                           5.0s
+Сервис redis хелфи
+Получено GET /readyz -> 200
+count=5 OK
+POST /increment OK
+count=6 OK
+Копирование данных Redis
+[+] Stopping 2/2
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-app-1    Stopped                                          10.2s
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Stopped                                           0.3s
+Резервная копия: /mnt/c/users/user/documents/hse/1/devtools/homework 3/scripts/backups/redis-1794352339-9123.tar
+Проверки завершены
+Очистка тестовых ресурсов
+[+] Running 4/4
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-app-1    Removed                                           0.0s
+ ✔️ Container app-check-1794352287-14830-17438-468-24424-redis-1  Removed                                           0.0s
+ ✔️ Volume app-check-1794352287-14830-17438-468-24424_storage     Removed                                           0.0s
+ ✔️ Network app-check-1794352287-14830-17438-468-24424_default    Removed                                           0.2s
+Тестовые ресурсы очищены
+nullrefexc@NullRefExc:/mnt/c/users/user/documents/hse/1/devtools/homework 3$
 ```
 </details>
